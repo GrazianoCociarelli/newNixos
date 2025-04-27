@@ -28,6 +28,4 @@
     })
   ];
   
-  programs.slock.enable = true;
-
 }

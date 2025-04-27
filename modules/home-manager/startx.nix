@@ -1,5 +1,4 @@
 {
-  home.file.".background.png".source = ../asserts/background.png;
   home.file.".xinitrc".text = 
 "slstatus &
 picom &

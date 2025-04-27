@@ -3,10 +3,19 @@ Rebuild with this flake configuration:
 sudo nixos-rebuild --flake .#laptop boot
 reboot
 
-Or
+Or:
 
 sudo nixos-rebuild --flake .#laptop switch
 
-Update flake
+Test configuration without make a new generation:
+
+
+Update flake:
 
 sudo nix flake update
+
+Delete generations older than 15 days:
+
+sudo nix-collect-garbage --delete-older-than 15d
+
+

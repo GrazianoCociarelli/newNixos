@@ -9,9 +9,11 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    catppuccin.url = "github:catppuccin/nix";
   };
 
-  outputs = inputs@{ nixpkgs, nixpkgs-stable, home-manager, ... }: {
+  outputs = inputs@{ nixpkgs, nixpkgs-stable, home-manager, catppuccin, ... }: {
     nixosConfigurations = {
       "laptop" = nixpkgs.lib.nixosSystem rec {
         system = "x86_64-linux";
@@ -25,13 +27,17 @@
 
         modules = [
           ./hosts/laptop/configuration.nix
+          catppuccin.nixosModules.catppuccin
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.users.whwuth= import ./hosts/laptop/home.nix;
-            # Optionally, use home-manager.extraSpecialArgs to pass
-            # arguments to home.nix
+            home-manager.users.whwuth= {
+              imports = [
+                ./hosts/laptop/home.nix
+                catppuccin.homeModules.catppuccin
+              ];
+            };
           }
         ];
       };

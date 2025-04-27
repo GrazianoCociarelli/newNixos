@@ -11,7 +11,6 @@
       ./alacritty.nix
       ./nvim
       ./rime
-      ./gui
       ./qutebrowser.nix
       ./zathura.nix
       ./mathematica.nix

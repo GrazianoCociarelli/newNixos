@@ -5,7 +5,6 @@
     vimAlias = true;
     plugins = with pkgs.vimPlugins; [
 
-      base16-vim
 
       vim-nix
       {

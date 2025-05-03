@@ -116,7 +116,7 @@
   qt.platformTheme = "gtk2";
   qt.style = "gtk2";
 
-  
+  catppuccin.enable = true;
  
   system.stateVersion = "23.05"; # Did you read the comment?
 }

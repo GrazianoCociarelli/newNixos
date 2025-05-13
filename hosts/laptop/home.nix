@@ -10,9 +10,9 @@
       "alacritty.nix"
       "nvim"
       "rime"
+      "mathematica"
       "qutebrowser.nix"
       "zathura.nix"
-      "mathematica.nix"
       "dropbox.nix"
       "catppuccin.nix"
     ];

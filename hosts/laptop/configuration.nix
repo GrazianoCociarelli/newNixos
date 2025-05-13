@@ -106,6 +106,9 @@
 
   services.udisks2.enable = true;
   services.udisks2.mountOnMedia = true;
+  services.udev.packages = with pkgs; [
+    vial
+  ];
   services.gvfs.enable = true;
   services.v2raya.enable = true;
   services.picom.enable=true;

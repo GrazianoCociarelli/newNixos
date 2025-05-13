@@ -38,6 +38,7 @@
     gnumake
     picom
     screenkey
+    vial
 
     vlc
     lutris

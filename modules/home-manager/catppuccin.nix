@@ -1,7 +1,7 @@
 {
   catppuccin = {
     enable = true;
-    flavor = "mocha"; # latte mocha macchiato frappe
+    flavor = "latte"; # latte mocha macchiato frappe
     accent = "green";
   };
 }

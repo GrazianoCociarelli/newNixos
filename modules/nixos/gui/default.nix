@@ -1,4 +1,4 @@
-{ pkgs }:
+{ pkgs, ... }:
 {
   services.xserver = {
     enable = true;
@@ -19,12 +19,8 @@
   
 
   nixpkgs.overlays = [
-     (self: super: {
-      slstatus = super.slstatus.overrideAttrs (oldAttrs: rec {
-        patches =  [
-          ./mystatus.patch
-        ];
-      });
+    (final: prev: {
+      slstatus = prev.slstatus.overrideAttrs {src = ./slstatus;};
     })
   ];
   

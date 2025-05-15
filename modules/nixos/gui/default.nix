@@ -20,7 +20,9 @@
 
   nixpkgs.overlays = [
     (final: prev: {
-      slstatus = prev.slstatus.overrideAttrs {src = ./slstatus;};
+      slstatus = prev.slstatus.overrideAttrs {
+        src = ./status;
+      };
     })
   ];
   

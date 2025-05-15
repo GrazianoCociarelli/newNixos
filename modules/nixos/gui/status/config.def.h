@@ -4,7 +4,7 @@
 const unsigned int interval = 1000;
 
 /* text to show if no value can be retrieved */
-static const char unknown_str[] = "n/a";
+static const char unknown_str[] = "";
 
 /* maximum output string length */
 #define MAXLEN 2048
@@ -66,14 +66,16 @@ static const char unknown_str[] = "n/a";
  */
 static const struct arg args[] = {
 	/* function format          argument */
-	{ datetime, "%s",           "%F %T" },
-        { cpu_perc, " CPU %s%%  ", NULL	},
-        { ram_perc, "RAM %s%%  ", NULL  },
-	{ disk_free, "%sB  ", "/"},
-	{ wifi_essid,"%s ", "wlp0s20f3"},
+        { cpu_perc, " CPU %s%% ", NULL	},
+        { ram_perc, "RAM %s%% ", NULL  },
+	{ disk_free, "%sB ", "/"},
+	{ wifi_essid,"%s", "wlp0s20f3"},
+        { netspeed_rx, "(%sB, " , "wlp0s20f3"},
+        { netspeed_tx, "%sB) " , "wlp0s20f3"},
 //	{ run_command, "Vol%s ", "awk -F\"[][]\"'/Left:/{ print $2}}' <(amixer sget Master)" },
 //	{ run_command, "VOL %s%% ", "pamixer --sink 3 --get-volume" },
-	{ datetime, "%s ", "%a %b %d %R" },
-        { battery_state, "%s", "BAT0"},
-	{ battery_perc, "%s%%", "BAT0"}
+//	{ datetime, "%s ", "%a %b %d %R" },
+        { datetime, "%s ",           "%F %T" },
+        { battery_remaining, "%s", "BAT0"},
+        { battery_perc, "%s%%", "BAT0"}
 };

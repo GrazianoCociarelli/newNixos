@@ -101,6 +101,8 @@
       wqy_microhei
       wqy_zenhei
       newcomputermodern
+      fira
+      fira-code-nerdfont
     ];
   };
 

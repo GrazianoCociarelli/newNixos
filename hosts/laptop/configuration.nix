@@ -102,6 +102,7 @@
       wqy_zenhei
       newcomputermodern
       nerd-fonts.fira-code
+      nerd-fonts.fira-mono
     ];
   };
 

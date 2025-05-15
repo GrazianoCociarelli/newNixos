@@ -4,7 +4,7 @@
     settings = {
       font = {
         normal = {
-          family = "FiraMono Nerd Font";
+          family = "FiraCode Nerd Font";
           style = "Regular";
         };
         size = 12;

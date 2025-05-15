@@ -63,19 +63,39 @@ static const char unknown_str[] = "";
  *                                                     NULL on OpenBSD/FreeBSD
  * wifi_essid          WiFi ESSID                      interface name (wlan0)
  * wifi_perc           WiFi signal in percent          interface name (wlan0)
- */
+*/
+
+/* my custom function
+ * battery_icon
+ * battery_color
+ * wifi_icon
+ * */
+
+const char* battery_format(const char* battery_name) {
+        int n = strtol(battery_perc(battery_name), NULL, 10);
+        if      (n <= 10) return "^c#eba0ac^%s%%";
+        else if (n <= 20) return "^c#f9e2af^%s%%";
+        else if (n <= 70) return "^c#a6e3a1^%s%%";
+        else              return "^c#89dceb^%s%%";
+}
+
 static const struct arg args[] = {
 	/* function format          argument */
-        { cpu_perc, " CPU %s%% ", NULL	},
-        { ram_perc, "RAM %s%% ", NULL  },
-	{ disk_free, "%sB ", "/"},
-	{ wifi_essid,"%s", "wlp0s20f3"},
-        { netspeed_rx, "(%sB, " , "wlp0s20f3"},
-        { netspeed_tx, "%sB) " , "wlp0s20f3"},
+//        { cpu_perc, "%s%% ", NULL  },
+//        { ram_perc, "%s%% ", NULL  },
+//	{ disk_free, "󰗮%sB ", "/"},
+//	{ wifi_essid,"%s", "wlp0s20f3"},
+//        { netspeed_rx, "^c#89b4fa^%sB " , "wlp0s20f3"},
+//       { netspeed_tx, "^c#fab387^%sB " , "wlp0s20f3"},
 //	{ run_command, "Vol%s ", "awk -F\"[][]\"'/Left:/{ print $2}}' <(amixer sget Master)" },
 //	{ run_command, "VOL %s%% ", "pamixer --sink 3 --get-volume" },
 //	{ datetime, "%s ", "%a %b %d %R" },
-        { datetime, "%s ",           "%F %T" },
-        { battery_remaining, "%s ", "BAT0"},
+//        { datetime, "^c#cba6f7^󱁳%s ",           "%F" },
+//        { datetime, "^c#89b4fa^%s ",           "%T" },
+//       { battery_color, "%s", "BAT0"},
+        { battery_remaining, "%s", "BAT0"},
+        { battery_state, "%s", "BAT0"},
+        { battery_icon, "%s", "BAT0"},
         { battery_perc, "%s%%", "BAT0"}
 };
+

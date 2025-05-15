@@ -49,6 +49,67 @@
 		return bprintf("%d", cap_perc);
 	}
 
+        
+        const char *
+        battery_color(const char *bat)
+        {
+		int cap_perc;
+
+		static struct {
+			char *state;
+			char *symbol;
+		} map[] = {
+			{ "Charging",    "󱐋" },
+			{ "Discharging", " " },
+			{ "Full",        "" },
+			{ "Not charging", " " },
+		};
+		size_t i;
+		char path[PATH_MAX], state[12];
+
+                char *red    = "^c#f38ba8^",
+                     *orange = "^c#fab387^",
+                     *green  = "^c#a6e3a1^",
+                     *blue   = "^c#89dceb^";
+		
+                if (esnprintf(path, sizeof(path), POWER_SUPPLY_STATUS, bat) < 0)
+			return red;
+		if (pscanf(path, "%12[a-zA-Z ]", state) != 1)
+			return red;
+		for (i = 0; i < LEN(map); i++)
+			if (!strcmp(map[i].state, state))
+				break;
+                if (!i) return blue;
+
+		if (esnprintf(path, sizeof(path), POWER_SUPPLY_CAPACITY, bat) < 0)
+			return red;
+		if (pscanf(path, "%d", &cap_perc) != 1)
+			return red;
+                
+		if (cap_perc <= 10) return red;
+                if (cap_perc <= 20) return orange;
+                
+                return green;
+        }
+
+        const char *
+        battery_icon(const char *bat)
+        {
+		int cap_perc;
+		char path[PATH_MAX];
+                char* map[] = {"󰁺","󰁻","󰁼","󰁽","󰁾",
+                               "󰁿","󰂀","󰂁","󰂂","󰁹"};
+
+
+		if (esnprintf(path, sizeof(path), POWER_SUPPLY_CAPACITY, bat) < 0)
+			return NULL;
+		if (pscanf(path, "%d", &cap_perc) != 1)
+			return NULL;
+
+		return map[cap_perc/10];
+                
+        }
+
 	const char *
 	battery_state(const char *bat)
 	{
@@ -56,10 +117,10 @@
 			char *state;
 			char *symbol;
 		} map[] = {
-			{ "Charging",    "+" },
-			{ "Discharging", "-" },
-			{ "Full",        "o" },
-			{ "Not charging", "o" },
+			{ "Charging",    "󱐋" },
+			{ "Discharging", " " },
+			{ "Full",        "" },
+			{ "Not charging", " " },
 		};
 		size_t i;
 		char path[PATH_MAX], state[12];

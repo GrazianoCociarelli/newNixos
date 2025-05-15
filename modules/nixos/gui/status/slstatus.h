@@ -5,6 +5,8 @@ const char *battery_perc(const char *);
 const char *battery_remaining(const char *);
 const char *battery_state(const char *);
 
+const char *battery_icon(const char *);
+const char *battery_color(const char *);
 /* cat */
 const char *cat(const char *path);
 

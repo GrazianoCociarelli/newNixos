@@ -76,6 +76,6 @@ static const struct arg args[] = {
 //	{ run_command, "VOL %s%% ", "pamixer --sink 3 --get-volume" },
 //	{ datetime, "%s ", "%a %b %d %R" },
         { datetime, "%s ",           "%F %T" },
-        { battery_remaining, "%s", "BAT0"},
+        { battery_remaining, "%s ", "BAT0"},
         { battery_perc, "%s%%", "BAT0"}
 };

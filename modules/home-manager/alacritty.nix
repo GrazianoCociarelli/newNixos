@@ -4,10 +4,10 @@
     settings = {
       font = {
         normal = {
-          family = "monospace";
+          family = "FiraMono Nerd Font";
           style = "Regular";
         };
-        size = 9;
+        size = 12;
       };
       env.WINIT_X11_SCALE_FACTOR = "1.5";
     };

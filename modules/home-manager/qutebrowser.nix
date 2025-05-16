@@ -4,7 +4,7 @@
     settings = {
       fonts = {
         default_size = "12pt";
-        defaut_family = "Iosevka Nerd Font";
+        default_family = "JetBrains Mono Nerd Font";
       };
     };
   };

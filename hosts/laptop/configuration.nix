@@ -104,6 +104,8 @@
       nerd-fonts.fira-code
       nerd-fonts.fira-mono
       nerd-fonts.iosevka
+      nerd-fonts.jetbrains-mono
+      jetbrains-mono
     ];
   };
 

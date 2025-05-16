@@ -4,7 +4,7 @@
     settings = {
       font = {
         normal = {
-          family = "Iosevka Nerd Font";
+          family = "JetBrains Mono Nerd Font";
           style = "Regular";
         };
         size = 9;

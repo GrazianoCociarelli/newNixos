@@ -1,5 +1,6 @@
 /* See LICENSE file for copyright and license details. */
 #include <stdio.h>
+#include <stdlib.h>
 #include <time.h>
 
 #include "../slstatus.h"
@@ -17,4 +18,21 @@ datetime(const char *fmt)
 	}
 
 	return buf;
+}
+
+const char *
+clock_icon()
+{       
+	time_t t;
+
+	t = time(NULL);
+	if (!strftime(buf, sizeof(buf), "%I", localtime(&t))) {
+		warn("strftime: Result string exceeds buffer size");
+		return "󱑎 ";
+	}
+
+        static const char * map[13] = 
+        {"󱑖 ","󱑋 ","󱑌 ","󱑍 ","󱑎 ","󱑏 ","󱑐 ","󱑑 ","󱑒 ","󱑓 ","󱑔 ","󱑕 ","󱑖 "};
+
+        return map[atoi(buf)];
 }

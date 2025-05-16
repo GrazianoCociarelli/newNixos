@@ -19,6 +19,9 @@ const char *cpu_perc(const char *unused);
 /* datetime */
 const char *datetime(const char *fmt);
 
+/* clock icon custom */
+const char *clock_icon();
+
 /* disk */
 const char *disk_free(const char *path);
 const char *disk_perc(const char *path);

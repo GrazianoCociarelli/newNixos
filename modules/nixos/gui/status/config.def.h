@@ -67,8 +67,7 @@ static const char unknown_str[] = "";
 
 /* my custom function
  * battery_icon
- * battery_color_fg
- * battery_color_bg
+ * battery_color
  * clock_icon
  * wifi_icon
  * */
@@ -76,23 +75,23 @@ static const char unknown_str[] = "";
 
 static const struct arg args[] = {
 	/* function format          argument */
-        { cpu_perc, "  %s%% ", NULL  },
-        { ram_perc, " %s%% ", NULL  },
-	{ disk_free, "󰗮 %s ", "/"},
+        { netspeed_rx, " %s" , "wlp0s20f3"},
+        { netspeed_tx, "%s" , "wlp0s20f3"},
         { wifi_icon, "%s ", "wlp0s20f3"},
 	{ wifi_essid,"%s ", "wlp0s20f3"},
-        { netspeed_rx, "^c#89b4fa^ %s " , "wlp0s20f3"},
-        { netspeed_tx, "^c#fab387^ %s " , "wlp0s20f3"},
+        { cpu_perc, "  %s%% ", NULL  },
+        { ram_perc, "  %s%% ", NULL  },
+	{ disk_free, "󰗮 %s ", "/"},
 //	{ run_command, "Vol%s ", "awk -F\"[][]\"'/Left:/{ print $2}}' <(amixer sget Master)" },
 //	{ run_command, "VOL %s%% ", "pamixer --sink 3 --get-volume" }, 
 //        { datetime, "%s ", "%a %b %d %R" },
         { datetime, "^c#cba6f7^󱁳 %s ",           "%A %B %d" },        
-        { datetime, "^c#f5c2e7^ %s ",           "%T" },
-        { battery_color_bg, "%s", "BAT0"},
-        { battery_remaining, "^c#11111b^%s", "BAT0"},
+        { clock_icon, "^c#f5c2e7^%s", NULL },
+        { datetime, "%s ",           "%T" },
+        { battery_color, "%s", "BAT0"},
+        { battery_remaining, "%s", "BAT0"},
         { battery_icon, "%s", "BAT0"},
-        { battery_state, "%s^d^", "BAT0"},
-        { battery_color_fg "%s", "BAT0"}
-        { battery_perc, "^b#6c7086^%s%%^d^ ", "BAT0"}
+        { battery_state, "%s", "BAT0"},
+        { battery_perc, "%s%%", "BAT0"}
 };
 

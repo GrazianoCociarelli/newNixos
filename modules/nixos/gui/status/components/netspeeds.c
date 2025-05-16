@@ -32,9 +32,11 @@
 		if (oldrxbytes == 0)
 			return NULL;
 
-		return fmt_human((rxbytes - oldrxbytes) * 1000 / interval,
-		                 1024);
-	}
+		char tmp[32]; 
+                snprintf(tmp, sizeof(tmp), "%s",
+                        fmt_human((rxbytes - oldrxbytes) * 1000 / interval, 1024));
+	        return bprintf("^c#89b4fa^󰶹%s^d^ ", tmp);
+        }
 
 	const char *
 	netspeed_tx(const char *interface)
@@ -57,8 +59,10 @@
 		if (oldtxbytes == 0)
 			return NULL;
 
-		return fmt_human((txbytes - oldtxbytes) * 1000 / interval,
-		                 1024);
+		char tmp[32]; 
+                snprintf(tmp, sizeof(tmp), "%s", 
+                        fmt_human((txbytes - oldtxbytes) * 1000 / interval, 1024));
+	        return bprintf("^c#fab387^󰶼%s^d^ ", tmp);
 	}
 #elif defined(__OpenBSD__) | defined(__FreeBSD__)
 	#include <ifaddrs.h>

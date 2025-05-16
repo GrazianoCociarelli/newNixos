@@ -14,7 +14,10 @@
     ghc
     stack
     glow
+    
     gimp
+    realesrgan-ncnn-vulkan
+
     iftop
     killall
     neofetch

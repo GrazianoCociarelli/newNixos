@@ -92,13 +92,14 @@
                 return green;
         }
 
+
         const char *
         battery_icon(const char *bat)
         {
 		int cap_perc;
 		char path[PATH_MAX];
-                char* map[] = {"󰁺","󰁻","󰁼","󰁽","󰁾",
-                               "󰁿","󰂀","󰂁","󰂂","󰁹"};
+                static const char * map[11] = 
+                {"󰁺","󰁻","󰁼","󰁽","󰁾","󰁿","󰂀","󰂁","󰂂","󰁹","󰁹"};
 
 
 		if (esnprintf(path, sizeof(path), POWER_SUPPLY_CAPACITY, bat) < 0)
@@ -106,8 +107,7 @@
 		if (pscanf(path, "%d", &cap_perc) != 1)
 			return NULL;
 
-		return map[cap_perc/10];
-                
+		return map[cap_perc/10]; 
         }
 
 	const char *
@@ -119,8 +119,8 @@
 		} map[] = {
 			{ "Charging",    "󱐋" },
 			{ "Discharging", " " },
-			{ "Full",        "" },
-			{ "Not charging", " " },
+			{ "Full",        "󰫢" },
+			{ "Not charging", "󰒲" },
 		};
 		size_t i;
 		char path[PATH_MAX], state[12];

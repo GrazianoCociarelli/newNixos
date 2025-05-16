@@ -16,6 +16,7 @@
 
 #if defined(__linux__)
 	#include <stdint.h>
+        #include <stdlib.h>
 	#include <net/if.h>
 	#include <linux/netlink.h>
 	#include <linux/genetlink.h>
@@ -242,6 +243,18 @@
 			}
 		}
 	}
+
+	const char *
+	wifi_icon(const char *interface)
+        {
+                const char *strength = wifi_perc(interface);
+                static const char * map[6] = {"󰤯","󰤟","󰤢","󰤥","󰤨","󰤨"}; 
+                
+                if (strength == NULL) return "󰤮";
+                return map[atoi(strength)/20];
+        }
+
+
 #elif defined(__OpenBSD__)
 	#include <net/if.h>
 	#include <net/if_media.h>

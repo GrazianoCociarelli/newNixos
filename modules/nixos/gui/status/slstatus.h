@@ -5,8 +5,10 @@ const char *battery_perc(const char *);
 const char *battery_remaining(const char *);
 const char *battery_state(const char *);
 
+/* battery custom */
 const char *battery_icon(const char *);
 const char *battery_color(const char *);
+
 /* cat */
 const char *cat(const char *path);
 
@@ -85,3 +87,6 @@ const char *vol_perc(const char *card);
 /* wifi */
 const char *wifi_essid(const char *interface);
 const char *wifi_perc(const char *interface);
+
+/* wifi custom */
+const char *wifi_icon(const char *interface);

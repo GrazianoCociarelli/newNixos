@@ -7,7 +7,7 @@ const unsigned int interval = 1000;
 static const char unknown_str[] = "";
 
 /* maximum output string length */
-#define MAXLEN 2048
+#define MAXLEN 4096
 
 /*
  * function            description                     argument (example)
@@ -21,7 +21,7 @@ static const char unknown_str[] = "";
  * cat                 read arbitrary file             path
  * cpu_freq            cpu frequency in MHz            NULL
  * cpu_perc            cpu usage in percent            NULL
- * datetime            date and time                   format string (%F %T)
+ * datetime            date and time/                   format string (%F %T)
  * disk_free           free disk space in GB           mountpoint path (/)
  * disk_perc           disk usage in percent           mountpoint path (/)
  * disk_total          total disk space in GB          mountpoint path (/)
@@ -68,31 +68,26 @@ static const char unknown_str[] = "";
 /* my custom function
  * battery_icon
  * battery_color
+ * clock_icon
  * wifi_icon
  * */
 
-const char* battery_format(const char* battery_name) {
-        int n = strtol(battery_perc(battery_name), NULL, 10);
-        if      (n <= 10) return "^c#eba0ac^%s%%";
-        else if (n <= 20) return "^c#f9e2af^%s%%";
-        else if (n <= 70) return "^c#a6e3a1^%s%%";
-        else              return "^c#89dceb^%s%%";
-}
 
 static const struct arg args[] = {
 	/* function format          argument */
-//        { cpu_perc, "%s%% ", NULL  },
-//        { ram_perc, "%s%% ", NULL  },
-//	{ disk_free, "󰗮%sB ", "/"},
-//	{ wifi_essid,"%s", "wlp0s20f3"},
-//        { netspeed_rx, "^c#89b4fa^%sB " , "wlp0s20f3"},
-//       { netspeed_tx, "^c#fab387^%sB " , "wlp0s20f3"},
+        { cpu_perc, "  %s%% ", NULL  },
+        { ram_perc, " %s%% ", NULL  },
+	{ disk_free, "󰗮 %s ", "/"},
+        { wifi_icon, "%s ", "wlp0s20f3"},
+	{ wifi_essid,"%s ", "wlp0s20f3"},
+        { netspeed_rx, "^c#89b4fa^ %s " , "wlp0s20f3"},
+        { netspeed_tx, "^c#fab387^ %s " , "wlp0s20f3"},
 //	{ run_command, "Vol%s ", "awk -F\"[][]\"'/Left:/{ print $2}}' <(amixer sget Master)" },
-//	{ run_command, "VOL %s%% ", "pamixer --sink 3 --get-volume" },
-//	{ datetime, "%s ", "%a %b %d %R" },
-//        { datetime, "^c#cba6f7^󱁳%s ",           "%F" },
-//        { datetime, "^c#89b4fa^%s ",           "%T" },
-//       { battery_color, "%s", "BAT0"},
+//	{ run_command, "VOL %s%% ", "pamixer --sink 3 --get-volume" }, 
+//        { datetime, "%s ", "%a %b %d %R" },
+        { datetime, "^c#cba6f7^󱁳 %s ",           "%A %B %d" },        
+        { datetime, "^c#f5c2e7^ %s ",           "%T" },
+        { battery_color, "%s", "BAT0"},
         { battery_remaining, "%s", "BAT0"},
         { battery_state, "%s", "BAT0"},
         { battery_icon, "%s", "BAT0"},

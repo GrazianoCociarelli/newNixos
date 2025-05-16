@@ -21,6 +21,10 @@
 
 		oldrxbytes = rxbytes;
 
+                /* WIFI ONLY DEVICE*/
+                const char *strength = wifi_perc(interface);
+                if (strength == NULL) return NULL;
+
 		if (esnprintf(path, sizeof(path), NET_RX_BYTES, interface) < 0)
 			return NULL;
 		if (pscanf(path, "%ju", &rxbytes) != 1)
@@ -41,6 +45,10 @@
 		char path[PATH_MAX];
 
 		oldtxbytes = txbytes;
+                
+                /* WIFI ONLY DEVICE*/
+                const char *strength = wifi_perc(interface);
+                if (strength == NULL) return NULL;
 
 		if (esnprintf(path, sizeof(path), NET_TX_BYTES, interface) < 0)
 			return NULL;

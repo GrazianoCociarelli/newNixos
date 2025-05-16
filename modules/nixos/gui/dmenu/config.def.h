@@ -21,3 +21,7 @@ static unsigned int lines      = 0;
  * for example: " /?\"&[]"
  */
 static const char worddelimiters[] = " ";
+
+/* patch padding */
+static const int horizpadbar = 6;
+static const int vertpadbar  = 12; 

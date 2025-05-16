@@ -67,7 +67,8 @@ static const char unknown_str[] = "";
 
 /* my custom function
  * battery_icon
- * battery_color
+ * battery_color_fg
+ * battery_color_bg
  * clock_icon
  * wifi_icon
  * */
@@ -87,10 +88,11 @@ static const struct arg args[] = {
 //        { datetime, "%s ", "%a %b %d %R" },
         { datetime, "^c#cba6f7^󱁳 %s ",           "%A %B %d" },        
         { datetime, "^c#f5c2e7^ %s ",           "%T" },
-        { battery_color, "%s", "BAT0"},
-        { battery_remaining, "%s", "BAT0"},
-        { battery_state, "%s", "BAT0"},
+        { battery_color_bg, "%s", "BAT0"},
+        { battery_remaining, "^c#11111b^%s", "BAT0"},
         { battery_icon, "%s", "BAT0"},
-        { battery_perc, "%s%%", "BAT0"}
+        { battery_state, "%s^d^", "BAT0"},
+        { battery_color_fg "%s", "BAT0"}
+        { battery_perc, "^b#6c7086^%s%%^d^ ", "BAT0"}
 };
 

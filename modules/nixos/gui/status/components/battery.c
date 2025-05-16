@@ -51,7 +51,7 @@
 
         
         const char *
-        battery_color(const char *bat)
+        battery_color_fg(const char *bat)
         {
 		int cap_perc;
 
@@ -59,10 +59,10 @@
 			char *state;
 			char *symbol;
 		} map[] = {
-			{ "Charging",    "󱐋" },
-			{ "Discharging", " " },
+			{ "Charging",    "" },
+			{ "Discharging", "" },
 			{ "Full",        "" },
-			{ "Not charging", " " },
+			{ "Not charging", "" },
 		};
 		size_t i;
 		char path[PATH_MAX], state[12];
@@ -94,13 +94,54 @@
 
 
         const char *
+        battery_color_bg(const char *bat)
+        {
+		int cap_perc;
+
+		static struct {
+			char *state;
+			char *symbol;
+		} map[] = {
+			{ "Charging",    "" },
+			{ "Discharging", "" },
+			{ "Full",        "" },
+			{ "Not charging", "" },
+		};
+		size_t i;
+		char path[PATH_MAX], state[12];
+
+                char *red    = "^b#f38ba8^",
+                     *orange = "^b#fab387^",
+                     *green  = "^b#a6e3a1^",
+                     *blue   = "^b#89dceb^";
+		
+                if (esnprintf(path, sizeof(path), POWER_SUPPLY_STATUS, bat) < 0)
+			return red;
+		if (pscanf(path, "%12[a-zA-Z ]", state) != 1)
+			return red;
+		for (i = 0; i < LEN(map); i++)
+			if (!strcmp(map[i].state, state))
+				break;
+                if (!i) return blue;
+
+		if (esnprintf(path, sizeof(path), POWER_SUPPLY_CAPACITY, bat) < 0)
+			return red;
+		if (pscanf(path, "%d", &cap_perc) != 1)
+			return red;
+                
+		if (cap_perc <= 10) return red;
+                if (cap_perc <= 20) return orange;
+                
+                return green;
+        }
+
+        const char *
         battery_icon(const char *bat)
         {
 		int cap_perc;
 		char path[PATH_MAX];
                 static const char * map[11] = 
                 {"󰁺","󰁻","󰁼","󰁽","󰁾","󰁿","󰂀","󰂁","󰂂","󰁹","󰁹"};
-
 
 		if (esnprintf(path, sizeof(path), POWER_SUPPLY_CAPACITY, bat) < 0)
 			return NULL;
@@ -117,10 +158,10 @@
 			char *state;
 			char *symbol;
 		} map[] = {
-			{ "Charging",    "󱐋" },
-			{ "Discharging", " " },
-			{ "Full",        "󰫢" },
-			{ "Not charging", "󰒲" },
+			{ "Charging",     "󱐋 " },
+			{ "Discharging",  " " },
+			{ "Full",         " " },
+			{ "Not charging", "󰒲 " },
 		};
 		size_t i;
 		char path[PATH_MAX], state[12];
@@ -167,7 +208,7 @@
 			h = timeleft;
 			m = (timeleft - (double)h) * 60;
 
-			return bprintf("%juh %jum", h, m);
+			return bprintf("%juh %jum ", h, m);
 		}
 
 		return "";

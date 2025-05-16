@@ -4,7 +4,7 @@
     settings = {
       font = {
         normal = {
-          family = "FiraCode Nerd Font";
+          family = "Iosevka Nerd Font";
           style = "Regular";
         };
         size = 9;

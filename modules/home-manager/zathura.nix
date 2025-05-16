@@ -3,7 +3,7 @@
     enable = true;
 
    options = {
-      font = "FiraCode 12";
+      font = "Iosevka 12";
       statusbar-basename     = true;
       statusbar-page-percent = true;
       recolor-reverse-video  = true;

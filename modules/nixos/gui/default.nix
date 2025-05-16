@@ -16,12 +16,16 @@
     videoDrivers = [ "modesetting" ];
   };
 
-  
-
   nixpkgs.overlays = [
     (final: prev: {
       slstatus = prev.slstatus.overrideAttrs {
         src = ./status;
+      };
+    })
+    
+    (final: prev: {
+      dmenu = prev.dmenu.overrideAttrs {
+        src = ./dmenu;
       };
     })
   ];

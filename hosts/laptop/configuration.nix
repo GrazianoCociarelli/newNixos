@@ -95,11 +95,9 @@
     fontDir.enable = true;
     enableGhostscriptFonts = true;
     packages = with pkgs; [
-      noto-fonts
-      noto-fonts-cjk-sans
-      noto-fonts-emoji
-      wqy_microhei
-      wqy_zenhei
+      source-han-sans
+      source-han-mono
+      source-han-serif
       newcomputermodern
       nerd-fonts.fira-code
       nerd-fonts.fira-mono

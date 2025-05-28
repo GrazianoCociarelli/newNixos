@@ -23,6 +23,7 @@
     neofetch
     pandoc
     xournalpp
+    
     pamixer
     pavucontrol
     blueberry
@@ -66,6 +67,7 @@
     go-mtpfs
 
     anki-bin
+    obsidian
     tdesktop
     # texmacs
     zotero

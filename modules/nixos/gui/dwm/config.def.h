@@ -1,5 +1,8 @@
 /* See LICENSE file for copyright and license details. */
 
+/* Media Keys */
+#include <X11/XF86keysym.h>
+
 /* appearance */
 static const unsigned int borderpx  = 2;        /* border pixel of windows */
 static const unsigned int snap      = 32;       /* snap pixel */
@@ -12,7 +15,9 @@ static const int vertpadbar         = 12;        /* vertical padding for statusb
 
 static const char *fonts[]          = { 
         "JetBrains Mono:size=12", 
-        "JetBrains Mono Nerd Font:size=18:antialias=true"};
+        "Source Han Mono:size=12",
+        "JetBrains Mono Nerd Font:size=18:antialias=true"
+        };
 static const char dmenufont[]       = "JetBrains Mono:size=12";
 static const char col_gray1[]       = "#11111b";
 static const char col_gray2[]       = "#1e1e2e";
@@ -54,6 +59,7 @@ static const Rule rules[] = {
 	/* class      instance    title       tags mask     isfloating   monitor */
 	{ "Gimp",     NULL,       NULL,       0,            1,           -1 },
 	{ "Firefox",  NULL,       NULL,       1 << 8,       0,           -1 },
+        { "Mathematica", NULL,    NULL,       1 << 7,       0,           -1 },
 };
 
 /* layout(s) */
@@ -84,9 +90,20 @@ static const Layout layouts[] = {
 static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_cyan, "-sf", col_gray4, NULL };
 static const char *termcmd[]  = { "alacritty", NULL };
+static const char *decvolcmd[] = { "pamixer", "-d", "5", NULL };
+static const char *incvolcmd[] = { "pamixer", "-i", "5", NULL };
+static const char *togvolcmd[] = { "pamixer", "-t" ,     NULL };
+static const char *inclight[] = { "xbacklight", "-inc", "10", "-steps" , "10", NULL};
+static const char *declight[] = { "xbacklight", "-dec", "10", "-steps" , "10", NULL};
+
 
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
+	{0,          XF86XK_AudioLowerVolume,      spawn,          {.v = decvolcmd } },
+	{0,          XF86XK_AudioRaiseVolume,      spawn,          {.v = incvolcmd } },
+	{0,          XF86XK_AudioMute,             spawn,          {.v = togvolcmd } },
+	{0,     XF86XK_MonBrightnessUp,             spawn,         {.v = inclight } },
+	{0,     XF86XK_MonBrightnessDown,             spawn,         {.v = declight } },
 	{ MODKEY,                       XK_p,      spawn,          {.v = dmenucmd } },
 	{ MODKEY|ShiftMask,             XK_Return, spawn,          {.v = termcmd } },
 	{ MODKEY,                       XK_b,      togglebar,      {0} },

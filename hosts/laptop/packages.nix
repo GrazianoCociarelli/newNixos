@@ -89,7 +89,6 @@
     #mathematica  # replace init_13.2.1.0.m with an empty one 
 
     zoom-us
-    microsoft-edge
     dropbox
 
     vimpager
@@ -98,8 +97,8 @@
     nil
     python311Packages.python-lsp-server # pylsp
     haskell-language-server
-  
-
+    
+    lhapdf
   ]
   ++[pkgs-stable.mathematica]
   ++[(pkgs.writeShellScriptBin "mma" ''

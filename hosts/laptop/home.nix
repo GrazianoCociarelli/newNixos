@@ -9,6 +9,7 @@
       "startx.nix"
       "alacritty.nix"
       "nvim"
+      "helix.nix"
       "rime"
       "mathematica"
       "qutebrowser.nix"

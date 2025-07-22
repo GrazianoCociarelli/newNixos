@@ -89,6 +89,7 @@
     #mathematica  # replace init_13.2.1.0.m with an empty one 
 
     zoom-us
+    teams-for-linux
     dropbox
 
     vimpager

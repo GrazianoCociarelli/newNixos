@@ -100,6 +100,8 @@
     haskell-language-server
     
     lhapdf
+
+    ventoy-full-qt
   ]
   ++[pkgs-stable.mathematica]
   ++[(pkgs.writeShellScriptBin "mma" ''

@@ -27,7 +27,7 @@
   networking.hostName = "whwuth-X1Carbon-NixOS"; # Define your hostname.
   networking.networkmanager.enable = true;
 
-  time.timeZone = "Asia/Shanghai";
+  time.timeZone = "America/New_York";
 
   hardware.bluetooth.enable = true;
   hardware.acpilight.enable = true;
